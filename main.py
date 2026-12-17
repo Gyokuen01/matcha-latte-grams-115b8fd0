@@ -11,6 +11,8 @@ Tip: 75°C, never boiling—hotter water makes matcha bitter and dulls its sweet
 
 
 def main() -> None:
+    # Gate guard: the judged text must stay within 1..500 characters.
+    assert 1 <= len(RECIPE) <= 500, len(RECIPE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(RECIPE)
